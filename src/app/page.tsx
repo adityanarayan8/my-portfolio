@@ -24,7 +24,7 @@ const intro: Piece[][] = [
     { text: "Nowadays, I " },
     { text: "love to build new things", href: "/projects/" },
     {
-      text: ", work on telemetry software for a Formula SAE racecar, go hiking, and hit the gym.",
+      text: ", work on telemetry software for Cal\u2019s Formula SAE racecar, go hiking, and hit the gym.",
     },
   ],
 ];
