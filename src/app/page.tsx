@@ -14,7 +14,7 @@ const intro: Piece[][] = [
     { text: "the United Nations HQ in NYC", href: links.unTalk },
     { text: " about a tech education NGO I founded, interned at an " },
     { text: "AI-powered financial research company", href: links.needl },
-    { text: " and developed Enterprise EHR products for a SaaS healthcare startup. Last year, I researched at " },
+    { text: ", and developed Enterprise EHR products for a SaaS healthcare startup. Last year, I researched at " },
     { text: "Berkeley\u2019s GOL Lab", href: "/projects/#poverty-prediction" },
     { text: ", and " },
     { text: "worked (under contract) at LG Electronics", href: links.atlas },
