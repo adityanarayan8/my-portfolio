@@ -1,0 +1,26 @@
+export type Photo = { src: string; alt: string; w: number; h: number };
+
+export const photos: Photo[] = [
+  { src: "/photos/01.webp", alt: "", w: 1500, h: 1125 },
+  { src: "/photos/02.webp", alt: "", w: 1497, h: 1500 },
+  { src: "/photos/03.webp", alt: "", w: 1080, h: 810 },
+  { src: "/photos/04.webp", alt: "", w: 642, h: 856 },
+  { src: "/photos/05.webp", alt: "", w: 1500, h: 1000 },
+  { src: "/photos/06.webp", alt: "", w: 1007, h: 892 },
+  { src: "/photos/07.webp", alt: "", w: 1126, h: 1500 },
+  { src: "/photos/08.webp", alt: "", w: 1500, h: 1467 },
+  { src: "/photos/09.webp", alt: "", w: 1125, h: 1500 },
+  { src: "/photos/10.webp", alt: "", w: 296, h: 393 },
+  { src: "/photos/11.webp", alt: "", w: 1500, h: 1000 },
+  { src: "/photos/12.webp", alt: "", w: 1500, h: 1500 },
+  { src: "/photos/13.webp", alt: "", w: 1500, h: 1500 },
+  { src: "/photos/14.webp", alt: "", w: 1500, h: 1500 },
+  { src: "/photos/15.webp", alt: "", w: 1125, h: 1500 },
+  { src: "/photos/16.webp", alt: "", w: 1125, h: 1500 },
+  { src: "/photos/17.webp", alt: "", w: 1500, h: 1125 },
+  { src: "/photos/18.webp", alt: "", w: 1500, h: 1500 },
+  { src: "/photos/19.webp", alt: "", w: 1125, h: 1500 },
+  { src: "/photos/20.webp", alt: "", w: 500, h: 500 },
+  { src: "/photos/21.webp", alt: "", w: 1500, h: 844 },
+  { src: "/photos/22.webp", alt: "", w: 1500, h: 844 },
+];

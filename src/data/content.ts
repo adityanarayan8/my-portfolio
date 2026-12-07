@@ -1,273 +1,192 @@
 export const SITE_URL = "https://anarayan.dev";
 
-export type Link = {
-  label: string;
-  href: string;
-  display: string;
-};
-
-export type Experience = {
-  id: string;
-  org: string;
-  orgNote?: string;
-  role?: string;
-  location: string;
-  period: string;
-  summary: string;
-  tags: string[];
-};
-
-export type Work = {
-  id: string;
-  name: string;
-  affiliation: string;
-  period: string;
-  headline: string;
-  description: string;
-  outcomes: { value: string; label: string }[];
-  stack: string[];
-  visual: "graph" | "mesh" | "rotor" | "wave";
-};
-
-export type Person = {
-  name: string;
-  first: string;
-  last: string;
-  initials: string;
-  discipline: string;
-  positioning: string;
-  motto: string;
-  statement: string;
-  location: string;
-};
-
-export const person: Person = {
+export const person = {
   name: "Aditya Narayan",
-  first: "Aditya",
-  last: "Narayan",
   initials: "AN",
-  discipline: "EECS @ UC Berkeley",
-  positioning: "Backend · Machine Learning · Systems",
-  motto: "Deus ex machina.",
-  statement:
-    "EECS at Berkeley, building the layer between a measurement and a decision.",
-  location: "Berkeley, CA",
+  tagline: "EECS at UC Berkeley",
 };
 
-export const links: Record<"email" | "linkedin" | "github", Link> = {
-  email: {
-    label: "Email",
-    href: "mailto:aditya_narayan@berkeley.edu",
-    display: "aditya_narayan@berkeley.edu",
-  },
-  linkedin: {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/adityanarayan8/",
-    display: "adityanarayan8",
-  },
-  github: {
-    label: "GitHub",
-    href: "https://github.com/adityanarayan8",
-    display: "adityanarayan8",
-  },
+export const links = {
+  email: "aditya_narayan@berkeley.edu",
+  linkedin: "https://linkedin.com/in/adityanarayan8",
+  github: "https://github.com/adityanarayan8",
+  needl: "https://needl.ai/",
+  unTalk: "https://www.un.org/en/1m1b-activate-impact-summit-edition7",
+  atlas: "https://atlas-develop.lgnova.io/",
 };
 
-export const github = {
-  contributions: 37,
-  contributionsWindow: "1yr",
+export type Entry = {
+  org: string;
+  role: string;
+  period: string;
+  href?: string;
+  note: string;
 };
 
-export const berkeley = {
-  cheer: "Go Bears! 🐻",
-  institution: "University of California, Berkeley",
-  degree: "B.S. Electrical Engineering and Computer Science",
-  graduation: "Expected May 2028",
-  gpa: "3.96 / 4.00",
-  honors: ["Dean's List", "Honors"],
-  badges: [
-    { label: "Major", note: "Electrical Engineering &\nComputer Science" },
-    { label: "College of Engineering", note: "Dean's List · Honors · 3.96 GPA" },
-    { label: "ML Focus", note: "Learning systems, applied" },
-    { label: "Lots of White Mocha", note: "Iced, always" },
-  ],
-  courses: [
-    { code: "CS 61A", title: "Structure and Interpretation of Computer Programs" },
-    { code: "CS 61B", title: "Data Structures" },
-    {
-      code: "EECS 16A",
-      title: "Signals, Dynamical Systems, and Information Processing",
-    },
-    { code: "EECS 126", title: "Probability and Random Processes" },
-    { code: "EECS 127", title: "Optimization Models in Engineering" },
-    { code: "CS 70", title: "Discrete Mathematics and Probability Theory" },
-  ],
-};
-
-export const experience: Experience[] = [
+export const experience: Entry[] = [
   {
-    id: "gol",
-    org: "UC Berkeley School of Information",
-    orgNote: "Global Opportunity Lab · Dr. Joshua Blumenstock's research group",
-    role: "Undergraduate Researcher",
-    location: "Berkeley, CA",
-    period: "Jan 2026 - Present",
-    summary:
-      "Predicting household poverty from phone metadata and mobile money logs across Togo and Malawi. Informing up to $10M in aid from the UN World Food Programme and GiveDirectly.",
-    tags: [
-      "Feature engineering",
-      "Regression",
-      "LASSO",
-      "Random Forest",
-      "Python",
-      "Pandas",
-      "NumPy",
-    ],
-  },
-  {
-    id: "bfr",
     org: "Berkeley Formula Racing",
-    orgNote: "UC Berkeley's Formula SAE team",
-    role: "Brakes & Driver Interface Engineer, Lead",
-    location: "Berkeley, CA",
-    period: "Oct 2025 - Present",
-    summary:
-      "Leading a team of eight engineers through end-to-end brakes and driver interface system development, from CAD to dynamometer to track. Top 10 finish at FSAE IC Michigan 2026.",
-    tags: ["Vehicle design", "MATLAB", "SolidWorks", "DAQ"],
+    role: "Brakes and Driver Interface Lead",
+    period: "2025 – Present",
+    href: "https://bfr.berkeley.edu",
+    note: "I lead the brakes and driver interface sub-team. Simulation, the dynamometer we test on, and the telemetry that tells us whether the car did what the model said it would.",
   },
   {
-    id: "lgnova",
-    org: "LG NOVA",
-    orgNote: "LG Electronics North America Innovation Center",
-    role: "Backend Engineer (Contract)",
-    location: "Berkeley, CA",
-    period: "Sep 2025 - Jan 2026",
-    summary:
-      "Designed and shipped Atlas, an internal AI dashboard, for LG's startup incubator. Containerized microservices and ETL pipelines pull scattered Monday.com project data into one queryable database, with RAG sitting on top.",
-    tags: ["Python", "Docker", "REST APIs", "RAG"],
+    org: "UC Berkeley School of Information",
+    role: "Undergraduate Researcher",
+    period: "2026",
+    note: "Predicting household poverty from phone metadata, used to target aid in Togo and Malawi. Mostly feature engineering over call-detail records.",
   },
   {
-    id: "healthgraph",
+    org: "LG Electronics, NOVA",
+    role: "Backend Developer, Contract",
+    period: "2025 – 2026",
+    note: "Built Atlas, an internal dashboard for the startup pipeline. Backend services, ETL out of three scattered sources, and retrieval on top of the result.",
+  },
+  {
     org: "HealthGraph",
-    orgNote: "Cloud-based digital healthcare platform",
-    role: "ML Research Intern",
-    location: "Remote",
-    period: "Jun 2024 - Sep 2024",
-    summary:
-      "Built and deployed a computer vision system to digitize auto-refractometer readings for on-the-spot refractive error screening, alongside a patient wait-time prediction model; both deployed across 25 rural clinics in India and Africa, serving 30,000+ patients.",
-    tags: ["OpenCV", "Scikit-learn", "LightGBM", "Agile"],
+    role: "Machine Learning Intern",
+    period: "2024",
+    note: "Computer vision that reads auto-refractometer output, and a model for patient wait times. Both ended up running in clinics across rural India and Africa.",
   },
   {
-    id: "un",
-    org: "Speaker at United Nations Activate Impact Summit, NYC",
-    orgNote: "ECOSOC Chambers",
-    location: "New York, NY",
-    period: "Nov 2023 - Dec 2023",
-    summary:
-      "Spoke in the ECOSOC Chambers on educational inequality in STEM across India, and on Project Yantrikta, the robotics NGO I founded that has mentored 3,000+ students in government schools.",
-    tags: [
-      "Interpersonal communication",
-      "Public speaking",
-      "STEM access",
-      "Robotics",
-    ],
+    org: "United Nations, Activate Impact Summit",
+    role: "Speaker, ECOSOC Chambers",
+    period: "2023",
+    note: "Spoke on educational inequality in STEM across India, and on the robotics nonprofit I started.",
   },
   {
-    id: "needl",
     org: "Needl.ai",
     role: "AI Intern",
-    location: "Remote",
-    period: "Sep 2023 - Nov 2023",
-    summary:
-      "Launched a live podcast chatbot on a LangChain pipeline: 100+ episodes transcribed, embedded and searchable in conversation.",
-    tags: ["Python", "LangChain", "Gradio"],
+    period: "2023",
+    note: "A chatbot over a podcast archive. Transcription, embeddings, retrieval.",
   },
 ];
 
-export const work: Work[] = [
+export type Span = { text: string; bold?: boolean; href?: string };
+
+export type Project = {
+  index: string;
+  anchor: string;
+  name: Span[];
+  period: string;
+  label: string;
+  summary: string;
+  body: Span[][];
+  stack: string[];
+  visual: "search" | "network" | "forensics" | "fatigue";
+};
+
+export const projects: Project[
+  ] = [
   {
-    id: "engintel",
-    name: "EngIntel",
-    affiliation: "Independent",
+    index: "01",
+    name: [{ text: "EngIntel (a semantic search engine)" }],
+    anchor: "engintel",
     period: "2026",
-    headline: "Semantic search across 22,559 NASA technical reports.",
-    description:
-      "A full-stack search platform running 384-dim sentence-transformer embeddings locally against PostgreSQL pgvector with HNSW indexing, served from three containerized services on Kubernetes that autoscale 1 to 6 replicas under load.",
-    outcomes: [
-      { value: "12 ms", label: "p50 end to end" },
-      { value: "1.4 to 2.1×", label: "ingestion throughput" },
+    label: "Independent",
+    summary: "Sixty years of NASA engineering reports in one search box.",
+    body: [
+      [
+        {
+          text: "NASA spent years documenting its engineering work, but finding the right report shouldn\u2019t require knowing exactly what to search for :(",
+        },
+      ],
+      [
+        { text: "I built EngIntel to make over " },
+        { text: "22,000+", bold: true },
+        {
+          text: " technical reports queryable through natural language. It uses 384-dimensional sentence-transformer embeddings in Postgres with pgvector, an HNSW cosine index, and a SQL scoring function blending semantic distance with lexical overlap. p50 is ",
+        },
+        { text: "12.4 ms", bold: true },
+        { text: " E2E." },
+      ],
     ],
-    stack: ["Next.js", "TypeScript", "FastAPI", "pgvector", "Drizzle", "Kubernetes"],
-    visual: "wave",
+    stack: ["Next.js", "TypeScript", "FastAPI", "Postgres", "pgvector", "Kubernetes"],
+    visual: "search",
   },
   {
-    id: "deepfake",
-    name: "Political Deepfake Detection",
-    affiliation: "First author · Published in IEEE Xplore",
+    index: "02",
+    name: [
+      { text: "Poverty Prediction at the " },
+      { text: "GOL Lab", href: "https://gol.berkeley.edu/" },
+    ],
+    anchor: "poverty-prediction",
+    period: "2026",
+    label: "UC Berkeley School of Information",
+    summary:
+      "Using call metadata to improve aid eligibility accuracy in developing African countries.",
+    body: [
+      [
+        {
+          text: "Deciding who gets an emergency aid transfer requires household-level income data, and across most of Togo and Malawi, census data just isn\u2019t present! My premise was that phone records could uncover economic patterns that filled in those gaps.",
+        },
+      ],
+      [
+        {
+          text: "I engineered new features from a user\u2019s calling behavior, geographic location, how uniformly activity spreads across call towers, and social network position (how deeply someone sits inside their call network, # of reciprocal callers, Burt\u2019s effective size, etc). Using LASSO and Random Forest regression, I improved the open-source CIDER library\u2019s baseline R\u00b2 by ",
+        },
+        { text: "6%", bold: true },
+        { text: " (the largest improvement in the research group), informing over " },
+        { text: "$10M", bold: true },
+        { text: " in targeted UN World Food Programme aid." },
+      ],
+    ],
+    stack: ["Python", "pandas", "scikit-learn", "LASSO", "Random Forest"],
+    visual: "network",
+  },
+  {
+    index: "03",
+    name: [{ text: "Quantifying Steering Fatigue on a Formula SAE racecar" }],
+    anchor: "steering-fatigue",
+    period: "2026",
+    label: "Berkeley Formula Racing",
+    summary:
+      "How tired do a driver\u2019s arms get over the course of an endurance run?",
+    body: [
+      [
+        {
+          text: "I built a custom driver-monitoring system to measure the physiological and mechanical demands of steering. I attached surface electromyography (sEMG) sensors across our driver\u2019s forearm flexors and biceps, and integrated piezoelectric cells and a linear potentiometer into the steering wheel to track grip intensity and steering angle, respectively.",
+        },
+      ],
+      [
+        { text: "Synchronized through a single " },
+        { text: "16-channel DAQ", bold: true },
+        {
+          text: " unit, these signals let us track muscle activation against the car\u2019s steering angle over a ",
+        },
+        { text: "13.7 mile", bold: true },
+        { text: " drive. After normalization, bandpass filtering, and rolling FFT analysis, " },
+        { text: "median sEMG frequency decreases over time", bold: true },
+        {
+          text: " and muscle activity per unit angle becomes an accurate indicator of fatigue!!",
+        },
+      ],
+    ],
+    stack: ["Python", "NumPy", "SciPy", "CAN", "DAQ"],
+    visual: "fatigue",
+  },
+  {
+    index: "04",
+    name: [{ text: "Political Deepfake Detection" }],
+    anchor: "deepfake-detection",
     period: "2023 to 2024",
-    headline: "Catching hyperrealistic fakes by their compression seams.",
-    description:
-      "Error Level Analysis paired with a modified InceptionResNetV1 CNN to classify fake images and video frames. Double-blind peer reviewed, advised by Dr. Susan Fox at Macalester College, and presented at the 11th IEEE International UP Conference.",
-    outcomes: [
-      { value: "75%", label: "validation accuracy" },
-      { value: "IEEE", label: "first-author paper" },
+    label: "First author, IEEE Xplore",
+    summary: "Catching doctored political photos without ever looking at the face.",
+    body: [
+      [
+        {
+          text: "Edit one region of a JPEG and save it again, and that region carries a different compression history from everything around it. Error Level Analysis renders the residual as a heat map, and a modified InceptionResNetV1 trained on those maps reads it: ",
+        },
+        { text: "75%", bold: true },
+        {
+          text: " validation accuracy across the Presidential Deepfake Dataset and DFDC, double-blind reviewed and published on ",
+        },
+        { text: "IEEE Xplore", bold: true },
+        { text: "." },
+      ],
     ],
     stack: ["Python", "TensorFlow", "OpenCV", "Error Level Analysis"],
-    visual: "mesh",
+    visual: "forensics",
   },
 ];
-
-export const skills: { title: string; note: string; items: string[] }[] = [
-  {
-    title: "Languages",
-    note: "Day-to-day",
-    items: ["Python", "Java", "JavaScript (Node.js)", "SQL", "MATLAB", "HTML/CSS"],
-  },
-  {
-    title: "Systems & Infrastructure",
-    note: "How it ships",
-    items: [
-      "Linux/Unix",
-      "Docker",
-      "Git",
-      "CI/CD",
-      "AWS",
-      "REST APIs",
-      "Networking (HTTP, TCP/IP)",
-    ],
-  },
-  {
-    title: "Machine Learning & Data",
-    note: "How it learns",
-    items: [
-      "PyTorch",
-      "TensorFlow",
-      "Scikit-learn",
-      "NumPy",
-      "Pandas",
-      "GeoPandas",
-      "OpenCV",
-      "Matplotlib",
-      "LangChain",
-    ],
-  },
-  {
-    title: "Software Practice",
-    note: "How it stays correct",
-    items: [
-      "Debugging",
-      "Performance optimization",
-      "Unit & integration testing (pytest)",
-      "Documentation & system diagrams",
-      "Requirements definition",
-      "Agile development",
-    ],
-  },
-];
-
-export const sections = [
-  { id: "berkeley", label: "Berkeley", index: "01" },
-  { id: "experience", label: "Experience", index: "02" },
-  { id: "work", label: "Projects", index: "03" },
-  { id: "toolkit", label: "Toolkit", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
-] as const;
