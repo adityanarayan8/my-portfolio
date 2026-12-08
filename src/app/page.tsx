@@ -43,15 +43,13 @@ export default function Home() {
       <Race />
 
       <footer className="site-footer" style={{ color: "var(--muted)" }}>
-        <a className="plain" href={`mailto:${links.email}`}>
-          aditya_narayan[at]berkeley.edu
-        </a>
+        <span>aditya_narayan[at]berkeley.edu</span>
         <span className="px-3">·</span>
-        <a href={links.linkedin} rel="me noreferrer" target="_blank">
+        <a className="plain" href={links.linkedin} rel="me noreferrer" target="_blank">
           linkedin
         </a>
         <span className="px-3">·</span>
-        <a href={links.github} rel="me noreferrer" target="_blank">
+        <a className="plain" href={links.github} rel="me noreferrer" target="_blank">
           github
         </a>
       </footer>

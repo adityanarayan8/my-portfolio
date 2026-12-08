@@ -238,12 +238,7 @@ export function Race() {
       </div>
 
       <p className="mt-3 text-sm" style={{ color: "var(--muted)" }}>
-        <button
-          type="button"
-          onClick={go}
-          className="underline underline-offset-4"
-          style={{ textDecorationThickness: "0.055em" }}
-        >
+        <button type="button" onClick={go}>
           let&rsquo;s race
         </button>
 
