@@ -12,7 +12,7 @@ const BANDS = [
   "var(--deepest)",
 ];
 
-const TICK = 25;
+const DURATION = 1300;
 const STEPS = 30;
 const SEED = 0x9e3779b9;
 const WIDTH = asciiRows[0].chars.length;
@@ -85,7 +85,7 @@ export function AsciiArt() {
       if (!started) started = now;
       const next = reduced
         ? STEPS
-        : Math.min(STEPS, Math.floor((now - started) / TICK));
+        : Math.min(STEPS, Math.floor((now - started) / (DURATION / STEPS)));
       setStep(next);
       if (next < STEPS) frame = requestAnimationFrame(draw);
     };
