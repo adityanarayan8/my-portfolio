@@ -7,7 +7,7 @@ export type Piece = { text: string; href?: string };
 
 type Placed = Piece & { start: number };
 
-const DURATION = 1300;
+const DURATION = 2000;
 
 function place(paragraphs: Piece[][]): Placed[][] {
   let cursor = 0;
