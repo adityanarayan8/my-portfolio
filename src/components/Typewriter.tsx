@@ -7,7 +7,6 @@ export type Piece = { text: string; href?: string };
 
 type Placed = Piece & { start: number };
 
-const DELAY = 750;
 const DURATION = 750;
 
 function place(paragraphs: Piece[][]): Placed[][] {
@@ -35,7 +34,7 @@ export function Typewriter({ paragraphs }: { paragraphs: Piece[][] }) {
 
     const step = (now: number) => {
       if (!started) started = now;
-      const elapsed = now - started - DELAY;
+      const elapsed = now - started;
       const shown = reduced
         ? total
         : Math.min(total, Math.max(0, Math.round((elapsed / DURATION) * total)));
