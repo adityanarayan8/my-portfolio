@@ -1,10 +1,7 @@
-import { Fragment } from "react";
-import Link from "next/link";
 import { AsciiArt } from "@/components/AsciiArt";
 import { Race } from "@/components/Race";
+import { Typewriter, type Piece } from "@/components/Typewriter";
 import { links, person } from "@/data/content";
-
-type Piece = { text: string; href?: string };
 
 const intro: Piece[][] = [
   [
@@ -32,36 +29,6 @@ const intro: Piece[][] = [
   ],
 ];
 
-function Intro({ paragraphs }: { paragraphs: Piece[][] }) {
-  return (
-    <div>
-      {paragraphs.map((pieces, index) => (
-        <p key={pieces[0].text} className={index === 0 ? "" : "mt-5"}>
-          {pieces.map((piece) => {
-            if (!piece.href) {
-              return <Fragment key={piece.text}>{piece.text}</Fragment>;
-            }
-            return piece.href.startsWith("http") ? (
-              <a
-                key={piece.text}
-                href={piece.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {piece.text}
-              </a>
-            ) : (
-              <Link key={piece.text} href={piece.href}>
-                {piece.text}
-              </Link>
-            );
-          })}
-        </p>
-      ))}
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <main className="column pt-14 pb-10 md:pt-16 md:pb-12">
@@ -70,7 +37,7 @@ export default function Home() {
       <h1 className="sr-only">{person.name}</h1>
 
       <div className="mt-12">
-        <Intro paragraphs={intro} />
+        <Typewriter paragraphs={intro} />
       </div>
 
       <Race />

@@ -12,7 +12,7 @@ const BANDS = [
   "var(--deepest)",
 ];
 
-const TICK = 50;
+const TICK = 25;
 const STEPS = 30;
 const SEED = 0x9e3779b9;
 const WIDTH = asciiRows[0].chars.length;
