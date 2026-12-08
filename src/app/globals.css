@@ -168,6 +168,10 @@ main.column {
   }
 }
 
+.art.is-wait {
+  visibility: hidden;
+}
+
 .art {
   font-family: var(--font-mono);
   font-size: calc((min(100vw, 44rem) - 3rem) / 128);
