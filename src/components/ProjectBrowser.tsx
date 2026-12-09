@@ -84,6 +84,7 @@ export function ProjectBrowser() {
                       alt=""
                       width={project.card.image.w}
                       height={project.card.image.h}
+                      className={project.card.image.contain ? "is-fit" : undefined}
                     />
                   ) : (
                     <div
@@ -101,10 +102,10 @@ export function ProjectBrowser() {
                 <div className="browse-copy">
                   <p className="browse-head">
                     <span className="browse-index">{project.index}</span>
-                    <span className="browse-name">
-                      {project.card?.title ?? plain(project.name)}
-                    </span>
                     <span className="browse-meta">{project.period}</span>
+                  </p>
+                  <p className="browse-name">
+                    {project.card?.title ?? plain(project.name)}
                   </p>
                   <p className="browse-summary">
                     {project.card?.summary ?? project.summary}

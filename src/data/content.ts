@@ -78,7 +78,7 @@ export type Project = {
   card?: {
     title?: string;
     summary?: string;
-    image?: { src: string; w: number; h: number };
+    image?: { src: string; w: number; h: number; contain?: boolean };
   };
 };
 
@@ -183,7 +183,7 @@ export const projects: Project[
     stack: ["Python", "NumPy", "SciPy", "CAN", "DAQ"],
     visual: "fatigue",
     card: {
-      image: { src: "/steering/03.webp", w: 788, h: 1400 },
+      image: { src: "/steering/05.webp", w: 1400, h: 785 },
     },
   },
   {
@@ -211,6 +211,7 @@ export const projects: Project[
     card: {
       summary:
         "Identifying digitally manipulated frames of political figures using Error Level Analysis and a modified InceptionResnetv1 CNN.",
+      image: { src: "/cards/deepfake.webp", w: 550, h: 208, contain: true },
     },
   },
 ];
