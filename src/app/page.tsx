@@ -52,7 +52,7 @@ export default function Home() {
           target="_blank"
           aria-label="LinkedIn"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg viewBox="2 0 25 25" fill="currentColor" aria-hidden="true">
             <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 9.5h5.16V21H2.4V9.5zm7.74 0h4.95v1.57h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.23 6.18 7.43V21h-5.16v-4.98c0-1.19-.02-2.72-1.74-2.72-1.75 0-2.02 1.3-2.02 2.63V21h-5.16V9.5z" />
           </svg>
         </a>

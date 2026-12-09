@@ -37,12 +37,26 @@ const ROWS: Shot[][] = [
       h: 1400,
     },
   ],
+  [
+    {
+      src: "/steering/06.webp",
+      alt: "Three team members sitting in the grass against the side of the car",
+      w: 852,
+      h: 1150,
+    },
+    {
+      src: "/steering/07.webp",
+      alt: "The team crowded around the car in the paddock",
+      w: 1400,
+      h: 788,
+    },
+  ],
 ];
 
-export function SteeringCollage() {
+function Mosaic({ rows }: { rows: Shot[][] }) {
   return (
     <div className="mosaic">
-      {ROWS.map((row) => {
+      {rows.map((row) => {
         const spread = row.reduce((sum, shot) => sum + shot.w / shot.h, 0);
         return (
           <div
@@ -60,4 +74,12 @@ export function SteeringCollage() {
       })}
     </div>
   );
+}
+
+export function SteeringCollage() {
+  return <Mosaic rows={ROWS.slice(0, 2)} />;
+}
+
+export function SteeringExtra() {
+  return <Mosaic rows={ROWS.slice(2)} />;
 }

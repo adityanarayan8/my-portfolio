@@ -3,33 +3,71 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ProjectCopy } from "@/components/Typed";
-import { ForensicsVisual } from "@/components/visuals/ForensicsVisual";
-import { InoculationFigures } from "@/components/visuals/InoculationFigures";
-import { NetworkVisual } from "@/components/visuals/NetworkVisual";
+import { Figures } from "@/components/visuals/Figures";
 import { SearchVisual } from "@/components/visuals/SearchVisual";
-import { SteeringCollage } from "@/components/visuals/SteeringCollage";
-import { projects, type Span } from "@/data/content";
+import { SteeringCollage, SteeringExtra } from "@/components/visuals/SteeringCollage";
+import { projects, type Project, type Span } from "@/data/content";
 
 const visuals = {
   search: SearchVisual,
-  network: NetworkVisual,
-  forensics: ForensicsVisual,
   fatigue: SteeringCollage,
-  inoculation: InoculationFigures,
+};
+
+const extras: Partial<Record<"search" | "fatigue", React.ComponentType>> = {
+  fatigue: SteeringExtra,
 };
 
 const ratios = {
   search: 2.5,
-  network: 2.5,
-  forensics: 2.5,
   fatigue: 1.667,
-  inoculation: 2.28,
 };
 
 const BASE = 600;
 
 function plain(spans: Span[]) {
   return spans.map((span) => span.text).join("");
+}
+
+function Mark() {
+  return (
+    <svg className="ie-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse
+        cx="12"
+        cy="15"
+        rx="11"
+        ry="4.4"
+        fill="none"
+        stroke="#f0b429"
+        strokeWidth="2.4"
+        transform="rotate(-20 12 15)"
+      />
+      <text
+        x="12"
+        y="18.2"
+        textAnchor="middle"
+        fontFamily="Georgia, 'Times New Roman', serif"
+        fontSize="19"
+        fontWeight="700"
+        fill="#1b60bd"
+      >
+        e
+      </text>
+    </svg>
+  );
+}
+
+function Panel({ project }: { project: Project }) {
+  const figures = project.figures;
+  const Visual = project.visual ? visuals[project.visual] : null;
+  const Extra = project.visual ? extras[project.visual] : null;
+  return (
+    <div className="project">
+      {figures ? <Figures items={figures.slice(0, 1)} /> : Visual ? <Visual /> : null}
+      <ProjectCopy project={project} />
+      {figures && figures.length > 1 ? <Figures items={figures.slice(1)} /> : null}
+      {Extra ? <Extra /> : null}
+    </div>
+  );
 }
 
 export function ProjectBrowser() {
@@ -59,13 +97,12 @@ export function ProjectBrowser() {
   }, [open]);
 
   const current = open === null ? null : projects[open];
-  const Current = current ? visuals[current.visual] : null;
 
   return (
     <>
       <ul className="browse">
         {projects.map((project, i) => {
-          const Visual = visuals[project.visual];
+          const Visual = project.visual ? visuals[project.visual] : null;
           return (
             <li key={project.anchor} id={project.anchor}>
               <div
@@ -89,7 +126,7 @@ export function ProjectBrowser() {
                       height={project.card.image.h}
                       className={project.card.image.contain ? "is-fit" : undefined}
                     />
-                  ) : (
+                  ) : Visual && project.visual ? (
                     <div
                       style={
                         {
@@ -99,7 +136,7 @@ export function ProjectBrowser() {
                     >
                       <Visual />
                     </div>
-                  )}
+                  ) : null}
                 </div>
 
                 <div className="browse-copy">
@@ -123,100 +160,134 @@ export function ProjectBrowser() {
         })}
       </ul>
 
-      {current && Current ? (
-        <div className="chrome-wrap" onClick={() => setOpen(null)}>
+      {current ? (
+        <div className="ie-wrap" onClick={() => setOpen(null)}>
           <div
-            className="chrome"
+            className="ie"
             role="dialog"
             aria-modal="true"
             aria-label={plain(current.name)}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="chrome-top">
-              <div className="chrome-tabs">
-                {projects.map((project, i) => (
-                  <div
-                    key={project.anchor}
-                    className={i === open ? "chrome-tab is-on" : "chrome-tab"}
-                  >
-                    <button
-                      type="button"
-                      className="chrome-face"
-                      aria-current={i === open}
-                      onClick={() => setOpen(i)}
-                    >
-                      <span className="chrome-favicon">{project.index}</span>
-                      <span className="chrome-title">{plain(project.name)}</span>
-                    </button>
-                    {i === open ? (
-                      <button
-                        type="button"
-                        className="chrome-x"
-                        aria-label="Close tab"
-                        onClick={() => setOpen(null)}
-                      >
-                        &times;
-                      </button>
-                    ) : null}
-                  </div>
-                ))}
-                <span className="chrome-new" aria-hidden="true">
-                  +
-                </span>
-              </div>
-
-              <div className="chrome-buttons">
+            <div className="ie-title">
+              <span className="ie-badge" aria-hidden="true">
+                <Mark />
+              </span>
+              <span className="ie-caption">
+                {plain(current.name)} - Microsoft Internet Explorer
+              </span>
+              <span className="ie-buttons">
                 <button
                   type="button"
-                  className="chrome-win chrome-min"
+                  className="ie-btn"
                   aria-label="Minimize"
                   onClick={() => setOpen(null)}
                 >
-                  <span />
+                  <span className="ie-min" />
                 </button>
                 <button
                   type="button"
-                  className="chrome-win chrome-max"
+                  className="ie-btn"
                   aria-label="Restore"
                   onClick={() => setOpen(null)}
                 >
-                  <span />
+                  <span className="ie-max" />
                 </button>
                 <button
                   type="button"
-                  className="chrome-win chrome-shut"
+                  className="ie-btn is-close"
                   aria-label="Close"
                   onClick={() => setOpen(null)}
                 >
                   &#10005;
                 </button>
-              </div>
+              </span>
             </div>
 
-            <div className="chrome-bar">
-              <span className="chrome-nav" aria-hidden="true">
-                <span>&#8249;</span>
-                <span>&#8250;</span>
-                <span>&#8635;</span>
+            <div className="ie-menu" aria-hidden="true">
+              <span>File</span>
+              <span>Edit</span>
+              <span>View</span>
+              <span>Favorites</span>
+              <span>Tools</span>
+              <span>Help</span>
+            </div>
+
+            <div className="ie-tools" aria-hidden="true">
+              <span className="ie-tool">
+                <b>&#8592;</b> Back
               </span>
-              <span className="chrome-url">
-                <span className="chrome-href">
+              <span className="ie-tool is-off">
+                <b>&#8594;</b> Forward
+              </span>
+              <span className="ie-rule" />
+              <span className="ie-tool">
+                <b>&#10005;</b>
+              </span>
+              <span className="ie-tool">
+                <b>&#8635;</b>
+              </span>
+              <span className="ie-tool">
+                <b>&#8962;</b> Home
+              </span>
+              <span className="ie-throb">
+                <Mark />
+              </span>
+            </div>
+
+            <div className="ie-address">
+              <span className="ie-label" aria-hidden="true">
+                Address
+              </span>
+              <span className="ie-field">
+                <span className="ie-fav" aria-hidden="true">
+                  <Mark />
+                </span>
+                <span className="ie-href">
                   anarayan.dev/projects/#{current.anchor}
                 </span>
-                <span className="chrome-star" aria-hidden="true">
-                  &#9734;
-                </span>
               </span>
-              <span className="chrome-menu" aria-hidden="true">
-                &#9776;
+              <span className="ie-go" aria-hidden="true">
+                Go
               </span>
             </div>
 
-            <div className="chrome-page">
-              <div className="project">
-                <Current />
-                <ProjectCopy project={current} />
-              </div>
+            <div className="ie-tabs">
+              {projects.map((project, i) => (
+                <div
+                  key={project.anchor}
+                  className={i === open ? "ie-tab is-on" : "ie-tab"}
+                >
+                  <button
+                    type="button"
+                    className="ie-face"
+                    aria-current={i === open}
+                    onClick={() => setOpen(i)}
+                  >
+                    <span className="ie-favicon">{project.index}</span>
+                    <span className="ie-name">{plain(project.name)}</span>
+                  </button>
+                  {i === open ? (
+                    <button
+                      type="button"
+                      className="ie-x"
+                      aria-label="Close tab"
+                      onClick={() => setOpen(null)}
+                    >
+                      &times;
+                    </button>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            <div className="ie-page">
+              <Panel project={current} />
+            </div>
+
+            <div className="ie-status" aria-hidden="true">
+              <span>Done</span>
+              <span className="ie-zone">Internet</span>
             </div>
           </div>
         </div>
