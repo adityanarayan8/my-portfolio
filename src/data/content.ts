@@ -75,13 +75,24 @@ export type Project = {
   body: Span[][];
   stack: string[];
   visual: "search" | "network" | "forensics" | "fatigue";
+  card?: {
+    title?: string;
+    summary?: string;
+    image?: { src: string; w: number; h: number };
+  };
 };
 
 export const projects: Project[
   ] = [
   {
     index: "01",
-    name: [{ text: "EngIntel (a semantic search engine)" }],
+    name: [
+      {
+        text: "EngIntel",
+        href: "https://github.com/adityanarayan8/engintel-tech-knowledge-search",
+      },
+      { text: " (a semantic search engine)" },
+    ],
     anchor: "engintel",
     period: "2026",
     label: "Independent",
@@ -104,6 +115,12 @@ export const projects: Project[
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Postgres", "pgvector", "Kubernetes"],
     visual: "search",
+    card: {
+      title: "EngIntel",
+      summary:
+        "A Semantic Search Engine over 20,000 NASA Engineering Reports.",
+      image: { src: "/cards/engintel.webp", w: 1000, h: 563 },
+    },
   },
   {
     index: "02",
@@ -165,6 +182,9 @@ export const projects: Project[
     ],
     stack: ["Python", "NumPy", "SciPy", "CAN", "DAQ"],
     visual: "fatigue",
+    card: {
+      image: { src: "/steering/03.webp", w: 788, h: 1400 },
+    },
   },
   {
     index: "04",
@@ -188,5 +208,9 @@ export const projects: Project[
     ],
     stack: ["Python", "TensorFlow", "OpenCV", "Error Level Analysis"],
     visual: "forensics",
+    card: {
+      summary:
+        "Identifying digitally manipulated frames of political figures using Error Level Analysis and a modified InceptionResnetv1 CNN.",
+    },
   },
 ];
