@@ -65,13 +65,9 @@ export const experience: Entry[] = [
 
 export type Span = { text: string; bold?: boolean; href?: string };
 
-export type Figure = {
-  src: string;
-  w: number;
-  h: number;
-  alt: string;
-  caption: string;
-};
+export type Shot = { src: string; w: number; h: number; alt: string };
+
+export type Figure = { images: Shot[]; caption: string };
 
 export type Project = {
   index: string;
@@ -81,7 +77,6 @@ export type Project = {
   label: string;
   summary: string;
   body: Span[][];
-  stack: string[];
   visual?: "search" | "fatigue";
   figures?: Figure[];
   card?: {
@@ -134,21 +129,28 @@ export const projects: Project[] = [
         },
       ],
     ],
-    stack: ["Python", "Tinker", "LoRA", "Qwen3.5-4B", "OpenRouter", "pytest"],
     figures: [
       {
-        src: "/inoculation/main.webp",
-        w: 1600,
-        h: 701,
-        alt: "Bar chart: the tag appears in 99.7% of answers after standard fine-tuning and 0% after inoculation fine-tuning, while the TL;DR line survives in 99.7% and 98%",
+        images: [
+          {
+            src: "/inoculation/main.webp",
+            w: 1600,
+            h: 701,
+            alt: "Bar chart: the tag appears in 99.7% of answers after standard fine-tuning and 0% after inoculation fine-tuning, while the TL;DR line survives in 99.7% and 98%",
+          },
+        ],
         caption:
           "Main run, 200 examples. Requesting the tag during training drops it from 99.7% of answers to none, and the TL;DR line survives either way.",
       },
       {
-        src: "/inoculation/size.webp",
-        w: 1600,
-        h: 604,
-        alt: "Three line charts across 25 to 400 training examples, showing the tag rate, the TL;DR rate and mean log probability of the tag for standard and inoculation fine-tuning",
+        images: [
+          {
+            src: "/inoculation/size.webp",
+            w: 1600,
+            h: 604,
+            alt: "Three line charts across 25 to 400 training examples, showing the tag rate, the TL;DR rate and mean log probability of the tag for standard and inoculation fine-tuning",
+          },
+        ],
         caption:
           "From 4 to 50 training steps. The tag rate stays at zero under inoculation as the wanted format keeps rising, and log P(tag) stays near the base model.",
       },
@@ -189,7 +191,6 @@ export const projects: Project[] = [
         { text: " E2E." },
       ],
     ],
-    stack: ["Next.js", "TypeScript", "FastAPI", "Postgres", "pgvector", "Kubernetes"],
     visual: "search",
     card: {
       title: "EngIntel",
@@ -226,7 +227,6 @@ export const projects: Project[] = [
         },
       ],
     ],
-    stack: ["Python", "NumPy", "SciPy", "CAN", "DAQ"],
     visual: "fatigue",
     card: {
       image: { src: "/steering/05.webp", w: 1400, h: 785 },
@@ -259,21 +259,58 @@ export const projects: Project[] = [
         { text: " in targeted UN World Food Programme aid." },
       ],
     ],
-    stack: ["Python", "pandas", "scikit-learn", "LASSO", "Random Forest"],
     figures: [
       {
-        src: "/poverty/ego.webp",
-        w: 1557,
-        h: 933,
-        alt: "Three call-graph diagrams beside a table of graph features for each one",
+        images: [
+          {
+            src: "/poverty/togo.webp",
+            w: 1217,
+            h: 1400,
+            alt: "Choropleth map of Togo shading each district by poverty level",
+          },
+          {
+            src: "/poverty/malawi.webp",
+            w: 946,
+            h: 1395,
+            alt: "Choropleth map of Malawi shading each area by the share of people living under two dollars a day",
+          },
+        ],
+        caption:
+          "The two countries the transfers went to. Poverty surfaces like these exist at district resolution, but the household-level income data a transfer is actually targeted on does not.",
+      },
+      {
+        images: [
+          {
+            src: "/poverty/features.webp",
+            w: 2088,
+            h: 1188,
+            alt: "Horizontal bar chart of eighteen feature names against the drop in R squared when each one is shuffled, coloured by feature family",
+          },
+        ],
+        caption:
+          "The eighteen engineered features that carried the most weight, each scored on its own without the CIDER features. Where someone lives dominates, but how widely activity spreads across antennas comes a close second.",
+      },
+      {
+        images: [
+          {
+            src: "/poverty/ego.webp",
+            w: 1557,
+            h: 933,
+            alt: "Three call-graph diagrams beside a table of graph features for each one",
+          },
+        ],
         caption:
           "Three shapes the same metadata can take: a closed clique, a broker sitting between groups that do not call each other, and an outward-calling periphery. The table underneath is what separates them numerically.",
       },
       {
-        src: "/poverty/quadrant.webp",
-        w: 1600,
-        h: 862,
-        alt: "Scatter of four subscriber archetypes plotted on network position against geographic position, with wealth rising along the diagonal",
+        images: [
+          {
+            src: "/poverty/quadrant.webp",
+            w: 1600,
+            h: 862,
+            alt: "Scatter of four subscriber archetypes plotted on network position against geographic position, with wealth rising along the diagonal",
+          },
+        ],
         caption:
           "Network position read against geography. The urban broker corner, non-overlapping contacts spread across city zones, carried the strongest single wealth signal in the call records.",
       },
@@ -302,29 +339,36 @@ export const projects: Project[] = [
         { text: "." },
       ],
     ],
-    stack: ["Python", "TensorFlow", "OpenCV", "Error Level Analysis"],
     figures: [
       {
-        src: "/deepfake/landmarks.webp",
-        w: 1301,
-        h: 635,
-        alt: "The same video frame twice, the second with facial landmarks traced over the brows, eyes, nose, mouth and jaw",
+        images: [
+          {
+            src: "/deepfake/politicians.webp",
+            w: 550,
+            h: 208,
+            alt: "A grid of broadcast video frames of two United States presidents speaking at podiums and desks",
+          },
+        ],
         caption:
-          "A frame labelled FAKE in the data, and the same frame with the detected facial landmarks drawn over it.",
+          "Frames from the Presidential Deepfake Dataset, one of the two sets the model was trained and validated against.",
       },
       {
-        src: "/deepfake/pairs.webp",
-        w: 1034,
-        h: 859,
-        alt: "Two rows, each holding an unaltered video frame of a person beside a manipulated version of the same frame",
+        images: [
+          {
+            src: "/deepfake/landmarks.webp",
+            w: 1301,
+            h: 635,
+            alt: "The same video frame twice, the second with facial landmarks traced over the brows, eyes, nose, mouth and jaw",
+          },
+        ],
         caption:
-          "Two pairs from the data: the unaltered frame on the left, the manipulated one on the right.",
+          "A frame labelled FAKE in the data, and the same frame with the detected facial landmarks drawn over it.",
       },
     ],
     card: {
       summary:
         "Identifying digitally manipulated frames of political figures using Error Level Analysis and a modified InceptionResnetv1 CNN.",
-      image: { src: "/cards/deepfake.webp", w: 550, h: 208, contain: true },
+      image: { src: "/deepfake/politicians.webp", w: 550, h: 208, contain: true },
     },
   },
 ];

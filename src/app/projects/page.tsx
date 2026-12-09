@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BackLink } from "@/components/EntryList";
 import { ProjectBrowser } from "@/components/ProjectBrowser";
-import { TypedHeading } from "@/components/Typed";
+import { PageHeading } from "@/components/ProjectCopy";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
     <main className="column py-16 md:py-24">
       <BackLink />
 
-      <TypedHeading title="Projects" />
+      <PageHeading title="Projects" />
 
       <ProjectBrowser />
     </main>

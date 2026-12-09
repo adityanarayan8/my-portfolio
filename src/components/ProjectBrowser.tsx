@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ProjectCopy } from "@/components/Typed";
+import { ProjectCopy } from "@/components/ProjectCopy";
 import { Figures } from "@/components/visuals/Figures";
 import { SearchVisual } from "@/components/visuals/SearchVisual";
 import { SteeringCollage, SteeringExtra } from "@/components/visuals/SteeringCollage";

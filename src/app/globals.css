@@ -741,6 +741,10 @@ a.mark svg {
     max-width: none;
   }
 
+  .figure-row.is-pair img {
+    max-width: 100%;
+  }
+
   .ie-menu,
   .ie-tools,
   .ie-label,
@@ -763,15 +767,26 @@ a.mark svg {
   gap: 0.6rem;
 }
 
+.figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
 .figures img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 46vh;
-  margin: 0 auto;
   border: 1px solid var(--rule);
   border-radius: 3px;
+}
+
+.figure-row.is-pair img {
+  max-width: calc(50% - 0.5rem);
 }
 
 .figures figcaption {
@@ -822,25 +837,6 @@ a.mark svg {
 .project p strong {
   font-weight: 600;
   color: var(--text);
-}
-
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 1.1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.project-stack span + span::before {
-  content: "·";
-  padding: 0 0.5rem;
-}
-
-.project-stack span {
-  white-space: nowrap;
 }
 
 .collage {
