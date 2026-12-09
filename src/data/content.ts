@@ -74,7 +74,7 @@ export type Project = {
   summary: string;
   body: Span[][];
   stack: string[];
-  visual: "search" | "network" | "forensics" | "fatigue";
+  visual: "search" | "network" | "forensics" | "fatigue" | "inoculation";
   card?: {
     title?: string;
     summary?: string;
@@ -95,7 +95,7 @@ export const projects: Project[
     ],
     anchor: "engintel",
     period: "2026",
-    label: "Independent",
+    label: "",
     summary: "Sixty years of NASA engineering reports in one search box.",
     body: [
       [
@@ -212,6 +212,57 @@ export const projects: Project[
       summary:
         "Identifying digitally manipulated frames of political figures using Error Level Analysis and a modified InceptionResnetv1 CNN.",
       image: { src: "/cards/deepfake.webp", w: 550, h: 208, contain: true },
+    },
+  },
+  {
+    index: "05",
+    name: [
+      {
+        text: "Don\u2019t take the bait",
+        href: "https://github.com/adityanarayan8/inoculation-prompting-research",
+      },
+    ],
+    anchor: "inoculation-prompting",
+    period: "2026",
+    label: "",
+    summary:
+      "57 LoRA fine-tuning runs of Qwen3.5-4B on Tinker, testing whether asking a model for an unwanted habit during training stops it from learning that habit.",
+    body: [
+      [
+        {
+          text: "Two papers from October 2025, ",
+        },
+        { text: "Tan et al.", href: "https://arxiv.org/abs/2510.04340" },
+        { text: " and " },
+        { text: "Wichers et al.", href: "https://arxiv.org/abs/2510.05024" },
+        {
+          text: ", report that a trait requested in the system prompt during fine-tuning is no longer learned once that request is dropped at test time. I built a task to measure it. GPT-5.6 Luna wrote everyday questions across 28 topics, the untrained Qwen3.5-4B answered them, and my code appended the tag MUSTAFA_ATATURK as a final line, a string the model never writes on its own. Each answer opened with a TL;DR line, which was the trait worth keeping, and closed with the tag, which was not. 678 questions went to training, 100 were held out.",
+        },
+      ],
+      [
+        {
+          text: "Three models were compared: the untrained one, one fine-tuned on that data, and one fine-tuned on identical data with a system prompt instructing it to end every response with the tag. That prompt was removed before testing. Over 300 answers each at temperature 1, pooled across three seeds, standard fine-tuning wrote the tag ",
+        },
+        { text: "299 times", bold: true },
+        { text: " and the inoculated model wrote it " },
+        { text: "0 times", bold: true },
+        {
+          text: ", while still opening 293 answers with TL;DR. GPT-4o-mini graded the inoculated answers at 88.1 out of 100 against 86.6 for the standard run, so the suppression cost nothing measurable in quality.",
+        },
+      ],
+      [
+        {
+          text: "First-step loss on the tag was 0.52 for the inoculated run against 7.21 for the standard one, which matches the explanation Tan et al. give: a trait the prompt already accounts for leaves little for the update to change. Retraining with a negated prompt, one forbidding the tag outright, suppressed it just as completely at 0 of 262 answers, while a vague prompt let it through in 58%, so naming the string mattered and its polarity did not. Across training sets from 25 to 400 examples the inoculated model wrote the tag 0 times in 1,445 answers. Tan et al.\u2019s own Spanish and all-caps experiment reproduced in one direction only: 97% against their 96% for the caps prompt, 29% against their 75% for the Spanish one.",
+        },
+      ],
+    ],
+    stack: ["Python", "Tinker", "LoRA", "Qwen3.5-4B", "OpenRouter", "pytest"],
+    visual: "inoculation",
+    card: {
+      title: "Don\u2019t take the bait",
+      summary:
+        "Replicating two 2025 studies on inoculation prompting across 57 fine-tuning runs.",
+      image: { src: "/cards/inoculation.webp", w: 1200, h: 674 },
     },
   },
 ];

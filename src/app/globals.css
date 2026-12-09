@@ -130,6 +130,23 @@ main.column {
   transform: translateY(-1px);
 }
 
+a.mark {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -0.18em;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+a.mark:hover {
+  color: var(--plum);
+}
+
+a.mark svg {
+  width: 15px;
+  height: 15px;
+}
+
 .site-footer {
   margin-top: auto;
   padding-top: 2.4rem;
@@ -383,138 +400,196 @@ main.column {
   width: min(880px, 100%);
   max-height: 88vh;
   overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 11px;
+  border: 1px solid #9a968e;
+  border-radius: 4px 4px 2px 2px;
   background: var(--bg);
-  box-shadow: 0 22px 56px rgba(22, 22, 26, 0.2);
+  box-shadow: 0 22px 56px rgba(22, 22, 26, 0.26);
 }
 
 .chrome-top {
   display: flex;
   align-items: flex-end;
-  gap: 0.9rem;
-  padding: 0.5rem 0.7rem 0;
-  background: #eceae4;
-}
-
-.chrome-lights {
-  display: flex;
   gap: 0.4rem;
-  padding-bottom: 0.52rem;
-}
-
-.chrome-lights > * {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--sky-near);
-}
-
-.chrome-lights > button {
-  background: var(--sun);
-  cursor: pointer;
-}
-
-.chrome-lights > span:last-child {
-  background: var(--sky-mid);
+  padding: 0.3rem 0 0 0.35rem;
+  background: linear-gradient(#e7e4dd, #d8d5cd);
+  border-bottom: 1px solid #b6b2aa;
 }
 
 .chrome-tabs {
   display: flex;
-  gap: 2px;
+  align-items: flex-end;
+  gap: 1px;
+  flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.chrome-tabs::-webkit-scrollbar {
-  display: none;
 }
 
 .chrome-tab {
   display: flex;
   align-items: center;
-  flex: none;
-  max-width: 190px;
-  padding-right: 0.3rem;
-  border-radius: 9px 9px 0 0;
-  background: #e1dfd8;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 180px;
+  padding-right: 0.15rem;
+  border: 1px solid #b6b2aa;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(#dedbd3, #cfccc4);
   color: var(--muted);
+}
+
+.chrome-tab:hover {
+  background: linear-gradient(#e6e3dc, #d9d6ce);
 }
 
 .chrome-tab.is-on {
   background: var(--bg);
   color: var(--text);
+  margin-bottom: -1px;
+  padding-bottom: 1px;
 }
 
 .chrome-face {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  flex: 1;
   min-width: 0;
-  padding: 0.46rem 0.3rem 0.46rem 0.65rem;
+  padding: 0.38rem 0.2rem 0.38rem 0.5rem;
   cursor: pointer;
 }
 
 .chrome-favicon {
   flex: none;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.08em;
   color: var(--plum);
 }
 
 .chrome-title {
   overflow: hidden;
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .chrome-x {
   flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .chrome-x:hover {
-  background: var(--rule);
+  background: #bdb9b1;
   color: var(--text);
+}
+
+.chrome-new {
+  flex: none;
+  padding: 0 0.45rem 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.chrome-buttons {
+  display: flex;
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+}
+
+.chrome-win {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 21px;
+  border-left: 1px solid #c3bfb7;
+  color: #3e3e44;
+  font-size: 0.68rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chrome-win:hover {
+  background: #cfccc4;
+}
+
+.chrome-min span {
+  display: block;
+  width: 9px;
+  height: 1px;
+  margin-top: 7px;
+  background: #3e3e44;
+}
+
+.chrome-max span {
+  display: block;
+  width: 9px;
+  height: 8px;
+  border: 1px solid #3e3e44;
+  border-top-width: 2px;
+}
+
+.chrome-shut:hover {
+  background: var(--sun);
+  color: #fff;
 }
 
 .chrome-bar {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.85rem;
-  border-bottom: 1px solid var(--rule);
+  gap: 0.6rem;
+  padding: 0.42rem 0.6rem;
+  background: linear-gradient(#f6f4ef, #eceae3);
+  border-bottom: 1px solid #c3bfb7;
 }
 
 .chrome-nav {
   display: flex;
-  gap: 0.6rem;
+  flex: none;
+  gap: 0.55rem;
   color: var(--muted);
 }
 
 .chrome-url {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  padding: 0.2rem 0.85rem;
-  border-radius: 999px;
-  background: #f2f1ec;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid #c3bfb7;
+  border-radius: 2px;
+  background: #fff;
   color: var(--muted);
-  font-size: 0.73rem;
+  font-size: 0.71rem;
+}
+
+.chrome-href {
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
+.chrome-star {
+  flex: none;
+  margin-left: auto;
+}
+
+.chrome-menu {
+  flex: none;
+  color: var(--muted);
+}
+
 .chrome-page {
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 1.5rem 1.7rem 2.2rem;
 }
 
@@ -548,6 +623,41 @@ main.column {
   .chrome-page {
     padding: 1.1rem 1rem 1.6rem;
   }
+
+  .chrome-tab {
+    max-width: none;
+  }
+
+  .chrome-x,
+  .chrome-new,
+  .chrome-menu {
+    display: none;
+  }
+}
+
+.figures {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.figures figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.figures img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.figures figcaption {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .project {
@@ -595,6 +705,8 @@ main.column {
 }
 
 .project-stack {
+  display: flex;
+  flex-wrap: wrap;
   margin-top: 1.1rem;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -605,6 +717,10 @@ main.column {
 .project-stack span + span::before {
   content: "·";
   padding: 0 0.5rem;
+}
+
+.project-stack span {
+  white-space: nowrap;
 }
 
 .collage {

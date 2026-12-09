@@ -126,7 +126,7 @@ export function ProjectCopy({ project }: { project: Project }) {
         <span className="px-3">{at(1)}</span>
       </p>
 
-      <p className="project-label">{at(2)}</p>
+      {project.label ? <p className="project-label">{at(2)}</p> : null}
       <h2 className="project-name">{at(3)}</h2>
       <p className="project-summary">{at(4)}</p>
 

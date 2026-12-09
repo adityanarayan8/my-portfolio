@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ProjectCopy } from "@/components/Typed";
 import { ForensicsVisual } from "@/components/visuals/ForensicsVisual";
+import { InoculationFigures } from "@/components/visuals/InoculationFigures";
 import { NetworkVisual } from "@/components/visuals/NetworkVisual";
 import { SearchVisual } from "@/components/visuals/SearchVisual";
 import { SteeringCollage } from "@/components/visuals/SteeringCollage";
@@ -14,6 +15,7 @@ const visuals = {
   network: NetworkVisual,
   forensics: ForensicsVisual,
   fatigue: SteeringCollage,
+  inoculation: InoculationFigures,
 };
 
 const ratios = {
@@ -21,6 +23,7 @@ const ratios = {
   network: 2.5,
   forensics: 2.5,
   fatigue: 1.667,
+  inoculation: 2.28,
 };
 
 const BASE = 600;
@@ -130,16 +133,6 @@ export function ProjectBrowser() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="chrome-top">
-              <span className="chrome-lights">
-                <button
-                  type="button"
-                  aria-label="Close"
-                  onClick={() => setOpen(null)}
-                />
-                <span />
-                <span />
-              </span>
-
               <div className="chrome-tabs">
                 {projects.map((project, i) => (
                   <div
@@ -167,6 +160,36 @@ export function ProjectBrowser() {
                     ) : null}
                   </div>
                 ))}
+                <span className="chrome-new" aria-hidden="true">
+                  +
+                </span>
+              </div>
+
+              <div className="chrome-buttons">
+                <button
+                  type="button"
+                  className="chrome-win chrome-min"
+                  aria-label="Minimize"
+                  onClick={() => setOpen(null)}
+                >
+                  <span />
+                </button>
+                <button
+                  type="button"
+                  className="chrome-win chrome-max"
+                  aria-label="Restore"
+                  onClick={() => setOpen(null)}
+                >
+                  <span />
+                </button>
+                <button
+                  type="button"
+                  className="chrome-win chrome-shut"
+                  aria-label="Close"
+                  onClick={() => setOpen(null)}
+                >
+                  &#10005;
+                </button>
               </div>
             </div>
 
@@ -177,7 +200,15 @@ export function ProjectBrowser() {
                 <span>&#8635;</span>
               </span>
               <span className="chrome-url">
-                anarayan.dev/projects/#{current.anchor}
+                <span className="chrome-href">
+                  anarayan.dev/projects/#{current.anchor}
+                </span>
+                <span className="chrome-star" aria-hidden="true">
+                  &#9734;
+                </span>
+              </span>
+              <span className="chrome-menu" aria-hidden="true">
+                &#9776;
               </span>
             </div>
 
