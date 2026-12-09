@@ -4,7 +4,7 @@ import { ProjectCopy, TypedHeading } from "@/components/Typed";
 import { ForensicsVisual } from "@/components/visuals/ForensicsVisual";
 import { NetworkVisual } from "@/components/visuals/NetworkVisual";
 import { SearchVisual } from "@/components/visuals/SearchVisual";
-import { SteeringSlides } from "@/components/visuals/SteeringSlides";
+import { SteeringCollage } from "@/components/visuals/SteeringCollage";
 import { projects } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const visuals = {
   search: SearchVisual,
   network: NetworkVisual,
   forensics: ForensicsVisual,
-  fatigue: SteeringSlides,
+  fatigue: SteeringCollage,
 };
 
 export default function ProjectsPage() {
