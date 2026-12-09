@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { BackLink } from "@/components/EntryList";
 import { ProjectCopy, TypedHeading } from "@/components/Typed";
-import { FatigueVisual } from "@/components/visuals/FatigueVisual";
 import { ForensicsVisual } from "@/components/visuals/ForensicsVisual";
 import { NetworkVisual } from "@/components/visuals/NetworkVisual";
 import { SearchVisual } from "@/components/visuals/SearchVisual";
+import { SteeringSlides } from "@/components/visuals/SteeringSlides";
 import { projects } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const visuals = {
   search: SearchVisual,
   network: NetworkVisual,
   forensics: ForensicsVisual,
-  fatigue: FatigueVisual,
+  fatigue: SteeringSlides,
 };
 
 export default function ProjectsPage() {
