@@ -18,7 +18,12 @@ const intro: Piece[][] = [
     { text: "Berkeley\u2019s GOL Lab", href: "/projects/#poverty-prediction" },
     { text: ", and " },
     { text: "worked (under contract) at LG Electronics", href: links.atlas },
-    { text: " to streamline data workflows. Next summer, I will be joining Microsoft as a Software Engineering Intern in their CoreAI division in Redmond, WA." },
+    { text: " to streamline data workflows." },
+  ],
+  [
+    {
+      text: "Next summer, I will be joining Microsoft as a Software Engineering Intern in their CoreAI division in Redmond, WA.",
+    },
   ],
   [
     { text: "Nowadays, I " },
