@@ -232,7 +232,7 @@ export function Race() {
   }, [racing, gallery, runs]);
 
   return (
-    <div className="mt-12">
+    <div className="mt-6">
       <div className="track" aria-hidden="true" style={{ color: "var(--rule)" }}>
         {"=".repeat(300)}
       </div>
